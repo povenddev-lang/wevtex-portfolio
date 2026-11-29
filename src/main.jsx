@@ -1,0 +1,422 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { createRoot } from 'react-dom/client';
+import '@fontsource-variable/manrope/wght.css';
+import { categories } from './projects';
+import './styles.css';
+
+const assets = import.meta.env.BASE_URL;
+const projectsUrl = `${assets}projects/`;
+const onlineStoresUrl = `${assets}projects/online-stores/`;
+const contactUrl = `${assets}contact/`;
+const navigation = [
+  { page: 'home', label: 'Home', href: assets },
+  { page: 'projects', label: 'Projects', href: projectsUrl },
+  { page: 'about', label: 'About', href: `${assets}about/` },
+  { page: 'contact', label: 'Contact', href: contactUrl },
+];
+const contactEmail = import.meta.env.VITE_CONTACT_EMAIL || 'hello@wevtex.com';
+const contactPhone = import.meta.env.VITE_CONTACT_PHONE?.trim();
+const phoneHref = contactPhone ? `tel:${contactPhone.replace(/[^+\d]/g, '')}` : undefined;
+const emailHref = `mailto:${contactEmail}`;
+const projectEmailHref = `${emailHref}?subject=Website%20project%20inquiry`;
+const socials = [
+  { icon: 'instagram', label: 'Instagram', url: import.meta.env.VITE_INSTAGRAM_URL },
+  { icon: 'facebook', label: 'Facebook', url: import.meta.env.VITE_FACEBOOK_URL },
+  { icon: 'linkedin', label: 'LinkedIn', url: import.meta.env.VITE_LINKEDIN_URL },
+];
+const translations = {
+  en: { home: 'Home', projects: 'Projects', about: 'About', contact: 'Contact', getInTouch: 'Get in Touch', exploreProjects: 'Explore Projects', modern: 'Modern Web Solutions', heroTitle: <>Custom Websites<br />for <em>Every Business</em></>, heroDescription: 'We design and build high-quality websites tailored to your goals, from online stores to booking platforms and professional business sites.', projectCategories: 'Project Categories', browse: <>Browse Projects by <em>Website Type</em></>, projectIntro: 'Explore eight example projects across four categories. Pick a category to see what each concept includes.', modernDesign: 'Modern Design', tailoredSolutions: 'Tailored Solutions', realResults: 'Real Results', haveProject: 'Have a Project in Mind?', buildTogether: 'Let’s build something great together.', footerDescription: 'Custom websites for every business.', startProject: 'Start a Project', backTop: 'Back to top', categories: [['Online Stores', 'E-commerce websites to sell products and grow your business.'], ['Booking & Reservation Sites', 'Websites for hotels, restaurants, and service reservations.'], ['Presentation Websites', 'Professional websites to showcase your brand, services, or company.'], ['Custom Web Solutions', 'Tailored websites with specific features to fit unique business needs.']] },
+  fr: { home: 'Accueil', projects: 'Projets', about: 'À propos', contact: 'Contact', getInTouch: 'Nous contacter', exploreProjects: 'Voir les projets', modern: 'Solutions web modernes', heroTitle: <>Des sites web<br />pour <em>chaque entreprise</em></>, heroDescription: 'Nous concevons et développons des sites de qualité adaptés à vos objectifs, des boutiques en ligne aux plateformes de réservation.', projectCategories: 'Catégories de projets', browse: <>Découvrez nos projets par <em>type de site</em></>, projectIntro: 'Explorez huit exemples de projets répartis en quatre catégories.', modernDesign: 'Design moderne', tailoredSolutions: 'Solutions sur mesure', realResults: 'Des résultats concrets', haveProject: 'Un projet en tête ?', buildTogether: 'Construisons quelque chose de remarquable.', footerDescription: 'Des sites web sur mesure pour chaque entreprise.', startProject: 'Démarrer un projet', backTop: 'Retour en haut', categories: [['Boutiques en ligne', 'Des sites e-commerce pour vendre vos produits et développer votre activité.'], ['Sites de réservation', 'Des sites pour les hôtels, restaurants et réservations de services.'], ['Sites de présentation', 'Des sites professionnels pour présenter votre marque et vos services.'], ['Solutions web sur mesure', 'Des sites adaptés aux besoins uniques de votre entreprise.']] },
+  ar: { home: 'الرئيسية', projects: 'المشاريع', about: 'من نحن', contact: 'اتصل بنا', getInTouch: 'تواصل معنا', exploreProjects: 'اكتشف المشاريع', modern: 'حلول ويب عصرية', heroTitle: <>مواقع إلكترونية<br />لكل <em>الأعمال</em></>, heroDescription: 'نصمم ونطور مواقع عالية الجودة تناسب أهدافك، من المتاجر الإلكترونية إلى منصات الحجز والمواقع المهنية.', projectCategories: 'فئات المشاريع', browse: <>تصفح المشاريع حسب <em>نوع الموقع</em></>, projectIntro: 'اكتشف ثمانية نماذج لمشاريع ضمن أربع فئات.', modernDesign: 'تصميم عصري', tailoredSolutions: 'حلول مخصصة', realResults: 'نتائج حقيقية', haveProject: 'لديك مشروع في ذهنك؟', buildTogether: 'لنَبْنِ شيئاً رائعاً معاً.', footerDescription: 'مواقع إلكترونية مخصصة لكل الأعمال.', startProject: 'ابدأ مشروعك', backTop: 'العودة للأعلى', categories: [['متاجر إلكترونية', 'مواقع للتجارة الإلكترونية لبيع المنتجات وتنمية أعمالك.'], ['مواقع الحجز', 'مواقع للفنادق والمطاعم وحجوزات الخدمات.'], ['مواقع تعريفية', 'مواقع احترافية لعرض علامتك التجارية وخدماتك.'], ['حلول ويب مخصصة', 'مواقع مصممة بميزات تناسب احتياجات عملك.']] },
+};
+
+const drawings = {
+  arrow: <><path d="M4 12h15m-6-6 6 6-6 6" /></>,
+  diagonal: <><path d="M6 18 18 6M7 6h11v11" /></>,
+  bolt: <path d="m15 2-12 13h8l-2 7 12-13h-8z" />,
+  layers: <><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5" /></>,
+  bars: <><path d="M2 13h4v7H2zM10 9h4v11h-4zM18 3h4v17h-4z" /></>,
+  cart: <><path d="M2 3h3l3.5 13h10.5M6 5h15l-2 8H8M10 8h7m-6 2h5" /><circle cx="10" cy="20" r="1.5" /><circle cx="18" cy="20" r="1.5" /></>,
+  calendar: <><rect x="3" y="4" width="18" height="17" rx="2" /><path d="M7 2v5m10-5v5M3 9h18m-13 4h1m3 0h1m3 0h1m-9 4h1" /></>,
+  monitor: <><rect x="2" y="3" width="20" height="14" rx="1" /><path d="M3 14h18m-9 3v4m-4 0h8" /></>,
+  grid: <><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></>,
+  close: <path d="m6 6 12 12M18 6 6 18" />,
+  up: <path d="M12 20V4m-6 6 6-6 6 6" />,
+  mail: <><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m3 6 9 7 9-7" /></>,
+  phone: <path d="M7 3H4a1 1 0 0 0-1 1 17 17 0 0 0 17 17 1 1 0 0 0 1-1v-3l-5-2-2 2a13 13 0 0 1-7-7l2-2-2-5Z" />,
+  instagram: <><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><path d="M17.5 6.5h.01" /></>,
+  facebook: <path d="M14 21v-8h3l.5-4H14V7c0-1 .4-2 2-2h2V2h-3c-3 0-5 2-5 5v2H7v4h3v8" />,
+  linkedin: <><path d="M5 9v11m5 0V9m0 5a4 4 0 0 1 8 0v6" /><circle cx="5" cy="4" r="1.25" /></>,
+  globe: <><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9S9.5 5.5 12 3Z" /></>,
+};
+
+function Icon({ name }) {
+  return <svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{drawings[name]}</svg>;
+}
+
+function ContactLinks() {
+  return (
+    <ul className="contact-links">
+      <li>
+        {contactPhone ? (
+          <a href={phoneHref}><Icon name="phone" /><span>{contactPhone}</span></a>
+        ) : (
+          <span className="contact-links__pending"><Icon name="phone" /><span>Phone</span></span>
+        )}
+      </li>
+      <li><a href={emailHref}><Icon name="mail" /><span>{contactEmail}</span></a></li>
+    </ul>
+  );
+}
+
+function SocialLinks() {
+  return (
+    <ul className="social-links" aria-label="Social media">
+      {socials.map(({ icon, label, url }) => (
+        <li key={icon}>
+          {url ? (
+            <a href={url} aria-label={label}><Icon name={icon} /></a>
+          ) : (
+            <span className="social-links__pending" role="img" aria-label={label}><Icon name={icon} /></span>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function LanguageSwitcher({ language, onChange }) {
+  return <div className="language-switcher" aria-label="Language selector"><Icon name="globe" />{['en', 'fr', 'ar'].map((code) => <button key={code} type="button" className={language === code ? 'is-active' : ''} onClick={() => onChange(code)} aria-pressed={language === code}>{code === 'en' ? 'EN' : code === 'fr' ? 'FR' : 'ع'}</button>)}</div>;
+}
+
+function Footer({ onProject, onContact, copy }) {
+  return (
+    <footer className="footer">
+      <div className="page-width">
+        <div className="footer__grid">
+          <div className="footer__intro">
+            <a className="brand footer__brand" href={assets} aria-label="Wevtex home">
+              <img src={`${assets}mark-light.svg`} alt="" width="42" height="42" />
+              <span>wevtex</span>
+            </a>
+            <p>{copy.footerDescription}</p>
+            <SocialLinks />
+          </div>
+          <div className="footer__column">
+            <h2>{copy.projects}</h2>
+            <ul className="footer__projects">
+              {categories.map((category, index) => (
+                <li key={category.id}>
+                  <button type="button" onClick={(event) => onProject(category, event)} aria-haspopup="dialog">{copy.categories[index][0]}</button>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="footer__column">
+            <h2>{copy.contact}</h2>
+            <ContactLinks />
+            <button type="button" className="button button--lime" onClick={onContact} aria-haspopup="dialog">{copy.startProject} <Icon name="diagonal" /></button>
+          </div>
+        </div>
+        <div className="footer__bottom">
+          <small>© {new Date().getFullYear()} Wevtex</small>
+          <a href="#home">{copy.backTop} <Icon name="up" /></a>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+function CategoryCard({ category, title, description, onOpen }) {
+  const content = (
+    <>
+      <img className="category-card__image" src={`${assets}images/${category.id}.webp`} alt="" width="717" height="453" />
+      <span className="category-card__content">
+        <span className="category-card__icon"><Icon name={category.icon} /></span>
+        <span className="category-card__title">{title}</span>
+        <span className="category-card__description">{description}</span>
+        <span className="category-card__arrow"><Icon name="arrow" /></span>
+      </span>
+    </>
+  );
+
+  if (category.id === 'online-stores') {
+    return <a className="category-card category-card--online-stores" href={onlineStoresUrl} aria-label={`Browse ${title} projects`}>{content}</a>;
+  }
+
+  return (
+    <button type="button" className={`category-card category-card--${category.id}`} onClick={onOpen} aria-label={`Browse ${title} examples`} aria-haspopup="dialog">
+      {content}
+    </button>
+  );
+}
+
+function ProjectExamples({ category, onContact }) {
+  return (
+    <>
+      <p className="eyebrow">Example projects</p>
+      <h2 id="dialog-title">{category.title}</h2>
+      <p className="dialog-intro">{category.description} Explore two portfolio concepts below.</p>
+      <img className="project-preview" src={`${assets}images/${category.id}.webp`} alt={category.alt} width="717" height="453" />
+      <div className="example-grid">
+        {category.examples.map((example) => (
+          <article className="example" key={example.name}>
+            <p className="example__type">{example.type}</p>
+            <h3>{example.name}</h3>
+            <p>{example.description}</p>
+            <ul>{example.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
+          </article>
+        ))}
+      </div>
+      <button type="button" className="button button--dark dialog-action" onClick={onContact}>Discuss a similar project <Icon name="diagonal" /></button>
+    </>
+  );
+}
+
+function PageIntro({ id, label, title, description }) {
+  return (
+    <div className="page-intro page-width">
+      <p className="eyebrow">{label}</p>
+      <h1 id={id}>{title}</h1>
+      <p className="page-intro__description">{description}</p>
+    </div>
+  );
+}
+
+function AboutPage() {
+  return (
+    <>
+      <PageIntro label="About Wevtex" title={<>Web development built <em>around your business.</em></>} description="We’re a web development company that designs and builds custom websites around what your business needs to do online." />
+      <section className="interior-grid page-width" aria-label="Our work">
+        <div className="interior-card">
+          <span className="category-card__icon"><Icon name="layers" /></span>
+          <h2>What we build</h2>
+          <p>Online stores, booking platforms, business websites and custom tools. Each project starts with what your customers need to do, whether that’s finding a product, booking a stay or getting information about your services.</p>
+          <a className="button button--outline" href={projectsUrl}>Explore Projects <Icon name="diagonal" /></a>
+        </div>
+        <div className="interior-card interior-card--dark">
+          <span className="category-card__icon"><Icon name="bolt" /></span>
+          <h2>How we work</h2>
+          <p>We start by getting clear on your goals and audience. From there we design the experience, build it and check how it works across screen sizes before launch.</p>
+          <a className="button button--lime" href={contactUrl}>Get in Touch <Icon name="diagonal" /></a>
+        </div>
+      </section>
+    </>
+  );
+}
+
+function ContactPage() {
+  return (
+    <>
+      <PageIntro label="Contact" title={<>Tell us about <em>your project.</em></>} description="Share what you’d like to build, what it needs to do and any timeline you have in mind." />
+      <div className="interior-grid page-width">
+        <section className="interior-card interior-card--dark">
+          <span className="category-card__icon"><Icon name="mail" /></span>
+          <h2>Email Wevtex</h2>
+          <p><a className="interior-contact-link" href={emailHref}>{contactEmail}</a></p>
+          {contactPhone && <p><a className="interior-contact-link" href={phoneHref}>{contactPhone}</a></p>}
+          <a className="button button--lime" href={projectEmailHref}>Start an Email <Icon name="diagonal" /></a>
+        </section>
+        <section className="interior-card">
+          <span className="category-card__icon"><Icon name="grid" /></span>
+          <h2>What to include</h2>
+          <ul className="project-brief">
+            <li>The type of website and what you want it to achieve</li>
+            <li>Any key features or examples you have in mind</li>
+            <li>Your preferred timeline</li>
+          </ul>
+        </section>
+      </div>
+    </>
+  );
+}
+
+function StoreProjectCard({ name, type, title, image }) {
+  return (
+    <article className="store-project-card">
+      <div>
+        <p className="store-project-card__brand">{name}</p>
+        <p className="store-project-card__type">{type}</p>
+        <h3>{title}</h3>
+        <a className="button button--lime" href={contactUrl}>View Project <Icon name="diagonal" /></a>
+      </div>
+      <img src={`${assets}images/${image}`} alt="" width="717" height="453" />
+    </article>
+  );
+}
+
+function OnlineStoresPage() {
+  return (
+    <section className="store-showcase">
+      <div className="store-showcase__hero page-width">
+        <div className="store-showcase__copy">
+          <p className="eyebrow hero__eyebrow">Project Showcase</p>
+          <h1>Online Store<br /><em>Web Projects</em></h1>
+          <p>We build high-converting, elegant online stores for different brands and products — from fashion and beauty to home, lifestyle, and beyond.</p>
+          <div className="store-showcase__actions">
+            <a className="button button--dark" href="#featured-projects">View Projects <Icon name="diagonal" /></a>
+            <a className="text-link" href="#store-process">Our Process <Icon name="diagonal" /></a>
+          </div>
+        </div>
+        <div className="store-showcase__visual" aria-hidden="true">
+          <img className="store-reference-hero" src={`${assets}images/store-hero.webp`} alt="" width="996" height="552" fetchPriority="high" />
+        </div>
+      </div>
+      <section className="featured-projects page-width" id="featured-projects">
+        <div className="featured-projects__heading">
+          <h2>Featured Projects</h2>
+          <a className="text-link" href={projectsUrl}>View All Projects <Icon name="diagonal" /></a>
+        </div>
+        <div className="featured-projects__line" />
+        <div className="store-project-grid">
+          <StoreProjectCard name="Modeva" type="Fashion Store" title={<>Modern Fashion<br />for Every Style</>} image="store-modeva.webp" />
+          <StoreProjectCard name="PureGlow" type="Beauty Store" title={<>Premium Skincare<br />& Beauty Essentials</>} image="store-pureglow.webp" />
+          <StoreProjectCard name="CasaLiving" type="Home & Lifestyle Store" title={<>Curated Living<br />for a Better Home</>} image="store-casaliving.webp" />
+        </div>
+      </section>
+      <div id="store-process" />
+    </section>
+  );
+}
+
+function App({ page }) {
+  const [panel, setPanel] = useState(null);
+  const [language, setLanguage] = useState(() => localStorage.getItem('wevtex-language') || 'en');
+  const copy = translations[language];
+  const dialog = useRef(null);
+  const closeButton = useRef(null);
+  const opener = useRef(null);
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+    document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
+    localStorage.setItem('wevtex-language', language);
+  }, [language]);
+
+  useEffect(() => {
+    const element = dialog.current;
+    if (panel) {
+      if (!element.open) element.showModal();
+      element.scrollTop = 0;
+      closeButton.current.focus();
+      document.body.classList.add('dialog-open');
+    } else if (element.open) {
+      element.close();
+      opener.current?.focus();
+    }
+    return () => document.body.classList.remove('dialog-open');
+  }, [panel]);
+
+  function openPanel(nextPanel, event) {
+    if (!panel) opener.current = event.currentTarget;
+    setPanel(nextPanel);
+  }
+
+  return (
+    <div className={`site${page === 'online-stores' ? ' site--store-reference' : ''}`} id="home">
+      <header className="site-header">
+        <div className="top-bar">
+          <div className="page-width top-bar__inner">
+            <ContactLinks />
+            <div className="top-bar__tools"><LanguageSwitcher language={language} onChange={setLanguage} /><SocialLinks /></div>
+          </div>
+        </div>
+        <div className="header page-width">
+          <a className="brand" href={assets} aria-label="Wevtex home">
+            <img src={`${assets}mark.svg`} alt="" width="42" height="42" />
+            <span>wevtex</span>
+          </a>
+          <nav className="nav" aria-label="Main navigation">
+            {navigation.map(({ page: destination, href }) => (
+              <a key={destination} href={href} aria-current={destination === (page === 'online-stores' ? 'projects' : page) ? 'page' : undefined}>{copy[destination]}</a>
+            ))}
+          </nav>
+          <a className="button button--dark header__cta" href={contactUrl}>
+            {copy.getInTouch} <Icon name="diagonal" />
+          </a>
+        </div>
+      </header>
+
+      <main className={page === 'home' ? undefined : 'interior'}>
+        {page === 'about' && <AboutPage />}
+        {page === 'contact' && <ContactPage />}
+        {page === 'online-stores' && <OnlineStoresPage />}
+        {page === 'home' && (
+        <section className="hero" aria-labelledby="hero-title">
+          <div className="hero__art" aria-hidden="true">
+            <img src={`${assets}images/hero.webp`} width="1448" height="1086" alt="" fetchPriority="high" />
+          </div>
+          <div className="page-width hero__inner">
+            <div className="hero__copy">
+              <p className="eyebrow hero__eyebrow">{copy.modern}</p>
+              <h1 id="hero-title">{copy.heroTitle}</h1>
+              <p className="hero__description">{copy.heroDescription}</p>
+              <div className="hero__actions">
+                <a className="button button--dark hero__primary" href="#projects">{copy.exploreProjects} <Icon name="diagonal" /></a>
+                <a className="button button--outline" href={contactUrl}>{copy.getInTouch}</a>
+              </div>
+              <ul className="hero__features">
+                <li><Icon name="bolt" /> {copy.modernDesign}</li>
+                <li><Icon name="layers" /> {copy.tailoredSolutions}</li>
+                <li><Icon name="bars" /> {copy.realResults}</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+        )}
+
+        {page === 'projects' && (
+          <PageIntro id="projects-title" label={copy.projects} title={copy.browse} description={copy.projectIntro} />
+        )}
+        {(page === 'home' || page === 'projects') && (
+        <>
+        <section className="projects" id="projects" aria-labelledby="projects-title">
+          {page === 'home' && (
+            <div className="projects__heading">
+              <p className="eyebrow">{copy.projectCategories}</p>
+              <h2 id="projects-title">{copy.browse}</h2>
+            </div>
+          )}
+          <div className="category-grid">
+            {categories.map((category, index) => (
+              <CategoryCard key={category.id} category={category} title={copy.categories[index][0]} description={copy.categories[index][1]} onOpen={(event) => openPanel(category, event)} />
+            ))}
+          </div>
+        </section>
+
+        <section className="contact" aria-labelledby="contact-title">
+          <div className="contact__banner">
+            <div className="contact__mark"><img src={`${assets}mark-light.svg`} alt="" width="60" height="65" /></div>
+            <div className="contact__copy">
+              <h2 id="contact-title">{copy.haveProject}</h2>
+              <p>{copy.buildTogether}</p>
+            </div>
+            <button type="button" className="button button--lime" onClick={(event) => openPanel('contact', event)} aria-haspopup="dialog">
+              {copy.getInTouch} <Icon name="diagonal" />
+            </button>
+          </div>
+        </section>
+        </>
+        )}
+      </main>
+      <Footer copy={copy} onProject={openPanel} onContact={(event) => openPanel('contact', event)} />
+
+      <dialog ref={dialog} className="dialog" aria-labelledby="dialog-title" onCancel={(event) => { event.preventDefault(); setPanel(null); }} onClick={(event) => { if (event.target === event.currentTarget) setPanel(null); }}>
+        <div className="dialog__surface">
+          <button type="button" ref={closeButton} className="dialog__close" onClick={() => setPanel(null)} aria-label="Close"><Icon name="close" /></button>
+          {panel === 'contact' && (
+            <>
+              <p className="eyebrow">Get in Touch</p>
+              <h2 id="dialog-title">Tell us about your project</h2>
+              <p className="dialog-intro">Share what you’d like to build, your goals and any timeline you have in mind.</p>
+              <a className="button button--dark dialog-action" href={projectEmailHref}>Email Wevtex <Icon name="diagonal" /></a>
+            </>
+          )}
+          {typeof panel === 'object' && panel && <ProjectExamples category={panel} onContact={() => setPanel('contact')} />}
+        </div>
+      </dialog>
+    </div>
+  );
+}
+
+createRoot(document.getElementById('root')).render(<App page={document.body.dataset.page || 'home'} />);
