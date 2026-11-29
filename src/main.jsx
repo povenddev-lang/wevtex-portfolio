@@ -96,7 +96,6 @@ function LanguageSwitcher({ language, onChange }) {
   const choices = [
     { code: 'ar', label: 'العربية', flag: 'ma' },
     { code: 'en', label: 'English', flag: 'gb' },
-    { code: 'fr', label: 'Français', flag: 'fr' },
   ];
   return (
     <div className="language-switcher" onKeyDown={(event) => { if (event.key === 'Escape') setOpen(false); }}>
@@ -344,7 +343,7 @@ function App({ page }) {
   const [projectsOpen, setProjectsOpen] = useState(false);
   const [language, setLanguage] = useState(() => {
     const savedLanguage = localStorage.getItem('wevtex-language');
-    return Object.hasOwn(translations, savedLanguage) ? savedLanguage : 'ar';
+    return savedLanguage === 'en' ? 'en' : 'ar';
   });
   const copy = translations[language];
   document.documentElement.lang = language;
