@@ -25,9 +25,9 @@ const socials = [
   { icon: 'linkedin', label: 'LinkedIn', url: import.meta.env.VITE_LINKEDIN_URL },
 ];
 const translations = {
-  en: { home: 'Home', projects: 'Projects', about: 'About', contact: 'Contact', getInTouch: 'Get in Touch', exploreProjects: 'Explore Projects', modern: 'Modern Web Solutions', heroTitle: <>Custom Websites<br />for <em>Every Business</em></>, heroDescription: 'We design and build high-quality websites tailored to your goals, from online stores to booking platforms and professional business sites.', projectCategories: 'Project Categories', browse: <>Browse Projects by <em>Website Type</em></>, projectIntro: 'Explore eight example projects across four categories. Pick a category to see what each concept includes.', modernDesign: 'Modern Design', tailoredSolutions: 'Tailored Solutions', realResults: 'Real Results', haveProject: 'Have a Project in Mind?', buildTogether: 'Let’s build something great together.', footerDescription: 'Custom websites for every business.', startProject: 'Start a Project', backTop: 'Back to top', categories: [['Online Stores', 'E-commerce websites to sell products and grow your business.'], ['Booking & Reservation Sites', 'Websites for hotels, restaurants, and service reservations.'], ['Presentation Websites', 'Professional websites to showcase your brand, services, or company.'], ['Custom Web Solutions', 'Tailored websites with specific features to fit unique business needs.']] },
-  fr: { home: 'Accueil', projects: 'Projets', about: 'À propos', contact: 'Contact', getInTouch: 'Nous contacter', exploreProjects: 'Voir les projets', modern: 'Solutions web modernes', heroTitle: <>Des sites web<br />pour <em>chaque entreprise</em></>, heroDescription: 'Nous concevons et développons des sites de qualité adaptés à vos objectifs, des boutiques en ligne aux plateformes de réservation.', projectCategories: 'Catégories de projets', browse: <>Découvrez nos projets par <em>type de site</em></>, projectIntro: 'Explorez huit exemples de projets répartis en quatre catégories.', modernDesign: 'Design moderne', tailoredSolutions: 'Solutions sur mesure', realResults: 'Des résultats concrets', haveProject: 'Un projet en tête ?', buildTogether: 'Construisons quelque chose de remarquable.', footerDescription: 'Des sites web sur mesure pour chaque entreprise.', startProject: 'Démarrer un projet', backTop: 'Retour en haut', categories: [['Boutiques en ligne', 'Des sites e-commerce pour vendre vos produits et développer votre activité.'], ['Sites de réservation', 'Des sites pour les hôtels, restaurants et réservations de services.'], ['Sites de présentation', 'Des sites professionnels pour présenter votre marque et vos services.'], ['Solutions web sur mesure', 'Des sites adaptés aux besoins uniques de votre entreprise.']] },
-  ar: { home: 'الرئيسية', projects: 'المشاريع', about: 'من نحن', contact: 'اتصل بنا', getInTouch: 'تواصل معنا', exploreProjects: 'اكتشف المشاريع', modern: 'حلول ويب عصرية', heroTitle: <>مواقع إلكترونية<br />لكل <em>الأعمال</em></>, heroDescription: 'نصمم ونطور مواقع عالية الجودة تناسب أهدافك، من المتاجر الإلكترونية إلى منصات الحجز والمواقع المهنية.', projectCategories: 'فئات المشاريع', browse: <>تصفح المشاريع حسب <em>نوع الموقع</em></>, projectIntro: 'اكتشف ثمانية نماذج لمشاريع ضمن أربع فئات.', modernDesign: 'تصميم عصري', tailoredSolutions: 'حلول مخصصة', realResults: 'نتائج حقيقية', haveProject: 'لديك مشروع في ذهنك؟', buildTogether: 'لنَبْنِ شيئاً رائعاً معاً.', footerDescription: 'مواقع إلكترونية مخصصة لكل الأعمال.', startProject: 'ابدأ مشروعك', backTop: 'العودة للأعلى', categories: [['متاجر إلكترونية', 'مواقع للتجارة الإلكترونية لبيع المنتجات وتنمية أعمالك.'], ['مواقع الحجز', 'مواقع للفنادق والمطاعم وحجوزات الخدمات.'], ['مواقع تعريفية', 'مواقع احترافية لعرض علامتك التجارية وخدماتك.'], ['حلول ويب مخصصة', 'مواقع مصممة بميزات تناسب احتياجات عملك.']] },
+  en: { home: 'Home', projects: 'Projects', about: 'About', contact: 'Contact', getInTouch: 'Get in Touch', exploreProjects: 'Explore Projects', modern: 'Modern Web Solutions', heroTitle: <>Custom Websites<br />for <em>Every Business</em></>, heroDescription: 'We design and build high-quality websites tailored to your goals, from online stores to booking platforms and professional business sites.', projectCategories: 'Project Categories', browse: <>Browse Projects by <em>Website Type</em></>, projectIntro: 'Explore nine interactive concept websites across four categories. Pick a category and launch a live demo.', modernDesign: 'Modern Design', tailoredSolutions: 'Tailored Solutions', realResults: 'Real Results', haveProject: 'Have a Project in Mind?', buildTogether: 'Let’s build something great together.', footerDescription: 'Custom websites for every business.', startProject: 'Start a Project', backTop: 'Back to top', categories: [['Online Stores', 'E-commerce websites to sell products and grow your business.'], ['Booking & Reservation Sites', 'Websites for hotels, restaurants, and service reservations.'], ['Presentation Websites', 'Professional websites to showcase your brand, services, or company.'], ['Custom Web Solutions', 'Tailored websites with specific features to fit unique business needs.']] },
+  fr: { home: 'Accueil', projects: 'Projets', about: 'À propos', contact: 'Contact', getInTouch: 'Nous contacter', exploreProjects: 'Voir les projets', modern: 'Solutions web modernes', heroTitle: <>Des sites web<br />pour <em>chaque entreprise</em></>, heroDescription: 'Nous concevons et développons des sites de qualité adaptés à vos objectifs, des boutiques en ligne aux plateformes de réservation.', projectCategories: 'Catégories de projets', browse: <>Découvrez nos projets par <em>type de site</em></>, projectIntro: 'Explorez neuf sites de démonstration interactifs répartis en quatre catégories.', modernDesign: 'Design moderne', tailoredSolutions: 'Solutions sur mesure', realResults: 'Des résultats concrets', haveProject: 'Un projet en tête ?', buildTogether: 'Construisons quelque chose de remarquable.', footerDescription: 'Des sites web sur mesure pour chaque entreprise.', startProject: 'Démarrer un projet', backTop: 'Retour en haut', categories: [['Boutiques en ligne', 'Des sites e-commerce pour vendre vos produits et développer votre activité.'], ['Sites de réservation', 'Des sites pour les hôtels, restaurants et réservations de services.'], ['Sites de présentation', 'Des sites professionnels pour présenter votre marque et vos services.'], ['Solutions web sur mesure', 'Des sites adaptés aux besoins uniques de votre entreprise.']] },
+  ar: { home: 'الرئيسية', projects: 'المشاريع', about: 'من نحن', contact: 'اتصل بنا', getInTouch: 'تواصل معنا', exploreProjects: 'اكتشف المشاريع', modern: 'حلول ويب عصرية', heroTitle: <>مواقع إلكترونية<br />لكل <em>الأعمال</em></>, heroDescription: 'نصمم ونطور مواقع عالية الجودة تناسب أهدافك، من المتاجر الإلكترونية إلى منصات الحجز والمواقع المهنية.', projectCategories: 'فئات المشاريع', browse: <>تصفح المشاريع حسب <em>نوع الموقع</em></>, projectIntro: 'اكتشف تسعة مواقع تجريبية تفاعلية ضمن أربع فئات.', modernDesign: 'تصميم عصري', tailoredSolutions: 'حلول مخصصة', realResults: 'نتائج حقيقية', haveProject: 'لديك مشروع في ذهنك؟', buildTogether: 'لنَبْنِ شيئاً رائعاً معاً.', footerDescription: 'مواقع إلكترونية مخصصة لكل الأعمال.', startProject: 'ابدأ مشروعك', backTop: 'العودة للأعلى', categories: [['متاجر إلكترونية', 'مواقع للتجارة الإلكترونية لبيع المنتجات وتنمية أعمالك.'], ['مواقع الحجز', 'مواقع للفنادق والمطاعم وحجوزات الخدمات.'], ['مواقع تعريفية', 'مواقع احترافية لعرض علامتك التجارية وخدماتك.'], ['حلول ويب مخصصة', 'مواقع مصممة بميزات تناسب احتياجات عملك.']] },
 };
 
 const drawings = {
@@ -107,7 +107,7 @@ function Footer({ onProject, onContact, copy }) {
             <ul className="footer__projects">
               {categories.map((category, index) => (
                 <li key={category.id}>
-                  <button type="button" onClick={(event) => onProject(category, event)} aria-haspopup="dialog">{copy.categories[index][0]}</button>
+                  <a href={categoryUrl(category.id)}>{copy.categories[index][0]}</a>
                 </li>
               ))}
             </ul>
@@ -140,15 +140,7 @@ function CategoryCard({ category, title, description, onOpen }) {
     </>
   );
 
-  if (category.id === 'online-stores') {
-    return <a className="category-card category-card--online-stores" href={onlineStoresUrl} aria-label={`Browse ${title} projects`}>{content}</a>;
-  }
-
-  return (
-    <button type="button" className={`category-card category-card--${category.id}`} onClick={onOpen} aria-label={`Browse ${title} examples`} aria-haspopup="dialog">
-      {content}
-    </button>
-  );
+  return <a className={`category-card category-card--${category.id}`} href={categoryUrl(category.id)} aria-label={`Browse ${title} projects`}>{content}</a>;
 }
 
 function ProjectExamples({ category, onContact }) {
@@ -231,6 +223,23 @@ function ContactPage() {
   );
 }
 
+const demoProjects = [{"id":"modeva","cat":"online-stores","name":"Modeva","type":"Fashion store","headline":"Wear your own story.","photo":"1529139574466-a303027c1d8b","color":"#ba583f"},{"id":"pureglow","cat":"online-stores","name":"PureGlow","type":"Beauty store","headline":"Make room for your glow.","photo":"1608248543803-ba4f8c70ae0b","color":"#a45878"},{"id":"casaliving","cat":"online-stores","name":"CasaLiving","type":"Home & lifestyle","headline":"Live beautifully, every day.","photo":"1600210492486-724fe5c67fb0","color":"#886a42"},{"id":"azure-retreat","cat":"booking-reservation","name":"Azure Retreat","type":"Hotel reservations","headline":"Somewhere to slow down.","photo":"1566073771259-6a8506099945","color":"#177c81"},{"id":"maison-table","cat":"booking-reservation","name":"Maison Table","type":"Restaurant reservations","headline":"Good food. Better company.","photo":"1517248135467-4c7edcad34c4","color":"#b98c4a"},{"id":"northline","cat":"presentation","name":"Northline Consulting","type":"Corporate website","headline":"Clarity changes everything.","photo":"1521737711867-e3b97375f902","color":"#2459db"},{"id":"forma","cat":"presentation","name":"Forma Architecture","type":"Studio portfolio","headline":"Space, shaped with intention.","photo":"1486406146926-c627a92ad1ab","color":"#a16445"},{"id":"pulse","cat":"custom-solutions","name":"Pulse Analytics","type":"Reporting dashboard","headline":"Understand your numbers.","photo":"1551288049-bebda4e38f71","color":"#8258ff"},{"id":"trackline","cat":"custom-solutions","name":"Trackline Portal","type":"Client portal","headline":"Every project, on track.","photo":"1454165804606-c3d57bc86b40","color":"#197d69"}];
+const categoryUrl = id => id === 'online-stores' ? onlineStoresUrl : `${onlineStoresUrl}?category=${encodeURIComponent(id)}`;
+const demoUrl = id => `${assets}demos/index.html?project=${encodeURIComponent(id)}`;
+function DemoGallery({categoryId}) {
+  return <div className="live-project-grid">{demoProjects.filter(p=>p.cat===categoryId).map(p=><article className="live-project" key={p.id}>
+    <a className="live-project__photo" href={demoUrl(p.id)} aria-label={`Open ${p.name} demo`}>
+      <img src={`https://images.unsplash.com/photo-${p.photo}?auto=format&fit=crop&w=1000&q=80`} alt={`${p.type} visual for ${p.name}`} loading="lazy" onError={e=>{e.currentTarget.onerror=null;e.currentTarget.src=`${assets}images/${p.cat}.webp`;}} />
+      <span>Live demo ↗</span>
+    </a>
+    <div className="live-project__body"><p className="eyebrow">{p.type}</p><h3>{p.name}</h3><p>{p.headline}</p><a className="button button--dark" href={demoUrl(p.id)}>View Project <Icon name="diagonal" /></a></div>
+  </article>)}</div>;
+}
+function CategoryShowcase({category}) {
+ return <section className="store-showcase"><div className="store-showcase__hero page-width"><div className="store-showcase__copy"><p className="eyebrow hero__eyebrow">Project Showcase</p><h1>{category.title}<br/><em>Web Projects</em></h1><p>{category.description}</p><div className="store-showcase__actions"><a className="button button--dark" href="#featured-projects">View Projects <Icon name="diagonal"/></a><a className="text-link" href={projectsUrl}>All categories <Icon name="diagonal"/></a></div></div><div className="store-showcase__visual"><img className="store-reference-hero" src={`${assets}images/${category.id}.webp`} alt={category.alt}/></div></div><section className="featured-projects page-width" id="featured-projects"><div className="featured-projects__heading"><h2>Featured Projects</h2><a className="text-link" href={projectsUrl}>View All Projects <Icon name="diagonal"/></a></div><div className="featured-projects__line"/><p>Explore interactive concept websites by Wevtex.</p><DemoGallery categoryId={category.id}/></section></section>;
+}
+function ProjectGalleryStyles(){return <style>{`.live-project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;padding:12px 0 32px}.live-project{border:1px solid #dfd9ce;border-radius:18px;overflow:hidden;background:#fffaf5;box-shadow:0 10px 30px #29251d0a}.live-project__photo{display:block;position:relative;overflow:hidden;aspect-ratio:16/10;background:#eae4db}.live-project__photo img{width:100%;height:100%;object-fit:cover;transition:transform .4s}.live-project__photo:hover img{transform:scale(1.05)}.live-project__photo span{position:absolute;top:14px;right:14px;background:#111;color:white;padding:7px 12px;border-radius:40px;font-size:12px}.live-project__body{padding:22px}.live-project__body h3{font:600 30px/1.1 Georgia,serif;margin:8px 0}.live-project__body p{margin:8px 0 20px}.live-project__body .button{font-size:14px}@media(max-width:850px){.live-project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.live-project-grid{grid-template-columns:1fr}}`}</style>;}
+
 function StoreProjectCard({ name, type, title, image }) {
   return (
     <article className="store-project-card">
@@ -268,18 +277,15 @@ function OnlineStoresPage() {
           <a className="text-link" href={projectsUrl}>View All Projects <Icon name="diagonal" /></a>
         </div>
         <div className="featured-projects__line" />
-        <div className="store-project-grid">
-          <StoreProjectCard name="Modeva" type="Fashion Store" title={<>Modern Fashion<br />for Every Style</>} image="store-modeva.webp" />
-          <StoreProjectCard name="PureGlow" type="Beauty Store" title={<>Premium Skincare<br />& Beauty Essentials</>} image="store-pureglow.webp" />
-          <StoreProjectCard name="CasaLiving" type="Home & Lifestyle Store" title={<>Curated Living<br />for a Better Home</>} image="store-casaliving.webp" />
-        </div>
+        <DemoGallery categoryId="online-stores" />
       </section>
-      <div id="store-process" />
+      <section className="featured-projects page-width" id="store-process"><h2>Our Process</h2><p>Discover the brand, design the shopping experience, build the storefront, and test the journey from product discovery to checkout.</p></section>
     </section>
   );
 }
 
 function App({ page }) {
+  const selectedCategory = categories.find(c => c.id === new URLSearchParams(window.location.search).get('category')) || categories[0];
   const [panel, setPanel] = useState(null);
   const [language, setLanguage] = useState(() => localStorage.getItem('wevtex-language') || 'en');
   const copy = translations[language];
@@ -340,7 +346,7 @@ function App({ page }) {
       <main className={page === 'home' ? undefined : 'interior'}>
         {page === 'about' && <AboutPage />}
         {page === 'contact' && <ContactPage />}
-        {page === 'online-stores' && <OnlineStoresPage />}
+        {page === 'online-stores' && <><ProjectGalleryStyles />{selectedCategory.id === 'online-stores' ? <OnlineStoresPage /> : <CategoryShowcase category={selectedCategory} />}</>}
         {page === 'home' && (
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero__art" aria-hidden="true">
