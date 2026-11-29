@@ -118,7 +118,7 @@ function Footer({ onProject, onContact, copy }) {
         <div className="footer__grid">
           <div className="footer__intro">
             <a className="brand footer__brand" href={assets} aria-label="Wevtex home">
-              <img src={`${assets}mark-light.svg`} alt="" width="42" height="42" />
+              <img src={`${assets}images/wevtex-logo-transparent.png`} alt="" width="42" height="42" />
               <span>wevtex</span>
             </a>
             <p>{copy.footerDescription}</p>
@@ -388,7 +388,7 @@ function App({ page }) {
         </div>
         <div className="header page-width">
           <a className="brand" href={assets} aria-label="Wevtex home">
-            <img src={`${assets}mark.svg`} alt="" width="42" height="42" />
+            <img src={`${assets}images/wevtex-logo-transparent.png`} alt="" width="42" height="42" />
             <span>wevtex</span>
           </a>
           <nav id="main-navigation" className={`nav${menuOpen ? ' nav--open' : ''}`} aria-label="Main navigation">
@@ -476,7 +476,7 @@ function App({ page }) {
 
         <section className="contact" aria-labelledby="contact-title">
           <div className="contact__banner">
-            <div className="contact__mark"><img src={`${assets}mark-light.svg`} alt="" width="60" height="65" /></div>
+            <div className="contact__mark"><img src={`${assets}images/wevtex-logo-transparent.png`} alt="" width="60" height="65" /></div>
             <div className="contact__copy">
               <h2 id="contact-title">{copy.haveProject}</h2>
               <p>{copy.buildTogether}</p>

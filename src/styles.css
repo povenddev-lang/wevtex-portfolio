@@ -179,8 +179,10 @@ html[lang="en"] p, html[lang="ar"] p { font-weight: 600; }
 .brand { display: inline-flex; align-items: center; gap: 8px; width: fit-content; }
 .header > .language-switcher { color: #344232; }
 .header > .language-switcher button:hover, .header > .language-switcher button.is-active { background: var(--pale-lime); color: var(--ink); }
-.brand img { width: 42px; height: 42px; }
-.brand span { font-size: 35px; line-height: 1; font-weight: 850; letter-spacing: -1.85px; }
+.brand img { width: 50px; height: 50px; }
+.brand img, .contact__mark img { object-fit: contain; }
+.footer__brand img, .contact__mark img { background: #f7f9f2; border-radius: 9px; padding: 4px; }
+.brand span { font-size: 33px; line-height: 1; font-weight: 850; letter-spacing: -1.65px; }
 .nav { display: flex; align-items: center; gap: 7px; transform: translateX(-12px); }
 .nav a {
   display: inline-flex;
@@ -1058,7 +1060,7 @@ html[dir="rtl"] .site--store-reference .store-project-card img { right: auto; le
 .site--store-reference { --store-bg: #f8efeb; --green: #80c600; background: var(--store-bg); }
 .site--store-reference .site-header { background: #f8efebf5; border: 0; box-shadow: none; }
 .site--store-reference .header { width: 86%; max-width: 1600px; min-height: clamp(76px, 6vw, 92px); }
-.site--store-reference .brand img { width: clamp(42px, 3.5vw, 54px); height: auto; }
+.site--store-reference .brand img { width: clamp(50px, 4vw, 62px); height: auto; }
 .site--store-reference .brand span { font-size: clamp(35px, 3vw, 46px); }
 .site--store-reference .nav { transform: none; gap: 18px; }
 .site--store-reference .nav a { font-size: clamp(15px, 1.3vw, 20px); min-height: 43px; padding-inline: 23px; }
