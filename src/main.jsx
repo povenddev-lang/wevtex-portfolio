@@ -25,8 +25,8 @@ const phoneHref = contactPhone ? `tel:${contactPhone.replace(/[^+\d]/g, '')}` : 
 const emailHref = `mailto:${contactEmail}`;
 const projectEmailHref = `${emailHref}?subject=Website%20project%20inquiry`;
 const socials = [
-  { icon: 'instagram', label: 'Instagram', url: import.meta.env.VITE_INSTAGRAM_URL },
-  { icon: 'facebook', label: 'Facebook', url: import.meta.env.VITE_FACEBOOK_URL },
+  { icon: 'instagram', label: 'Instagram', url: import.meta.env.VITE_INSTAGRAM_URL || 'https://www.instagram.com/wevtex/' },
+  { icon: 'facebook', label: 'Facebook', url: import.meta.env.VITE_FACEBOOK_URL || 'https://web.facebook.com/WevTex/' },
   { icon: 'linkedin', label: 'LinkedIn', url: import.meta.env.VITE_LINKEDIN_URL },
 ];
 const translations = {
